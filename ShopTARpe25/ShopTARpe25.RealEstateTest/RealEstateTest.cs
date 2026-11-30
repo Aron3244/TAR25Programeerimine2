@@ -167,6 +167,39 @@ namespace ShopTARpe25.RealEstateTest
             Assert.NotEqual(CreateRealeEstate.Address, result.Address);
         }
 
+        [Fact]
+        public async Task ShouldCreateData_CreateRealEstateWithNegativeArea_WhenAreaIsnegative()
+        {
+            //arrange
+            RealEstateDto dto = MockRealEstateNegativeAreaData();
+            //act
+           var CreateNegativeArea = await Svc<IRealEstateServices>().Create(dto);
+            //assert
+            //kontrolime, et kas loodud kinnisvara objekt aksepteerib negatiivset pindala
+            Assert.NotNull(CreateNegativeArea);
+        }
+
+        //test kontrollib, et kas RealEstate kustutamisel
+        //kaob ankeet süsteemis
+        //tuleb kasutada assertis equal ja null
+        [Fact]
+        public async Task Should_RemoveRealEstateFromDatabase_WhenDelete()
+        {
+            RealEstateDto dto = MockRealEstateData();
+
+            var CreateRealEstate = await Svc<IRealEstateServices>().Create(dto);
+            var DeleteRealEstate = await Svc<IRealEstateServices>().Delete((Guid)CreateRealEstate.Id);
+
+            var reuslt = await Svc<IRealEstateServices>().DetailAsync((Guid)CreateRealEstate.Id);
+
+            Assert.Equal(CreateRealEstate.Id, DeleteRealEstate.Id);
+            Assert.Null(reuslt);
+
+
+        }
+
+
+
 
 
         private RealEstateDto MockRealEstateData()
@@ -207,6 +240,20 @@ namespace ShopTARpe25.RealEstateTest
                 BuildingType = null,
                 CreatedAt =null,
                 ModifiedAt = null
+
+            };
+        }
+
+        private RealEstateDto MockRealEstateNegativeAreaData()
+        {
+            return new RealEstateDto
+            {
+                Area = -11,
+                Address = "Negative location",
+                RoomNumber = 1,
+                BuildingType = "negative",
+                CreatedAt = DateTime.Now,
+                ModifiedAt = DateTime.Now
 
             };
         }
