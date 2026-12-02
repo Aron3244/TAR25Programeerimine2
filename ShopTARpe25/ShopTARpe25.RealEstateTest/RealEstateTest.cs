@@ -200,8 +200,42 @@ namespace ShopTARpe25.RealEstateTest
 
 
 
+        //test kontrollib, et RealEstate Roomnumber-i uuendamisel muutuks see DB-s ära
+        [Fact]
+        public async Task Should_RealEstateRoomnumberUpdate_WhenUpdateNr()
+        {
+            RealEstateDto dto = MockRealEstateData();
+            RealEstateDto UpdateRoomnumber = MockRealEstateDataUpdate();
+
+            var CreateRealEstate = await Svc<IRealEstateServices>().Create(dto);
+
+            UpdateRoomnumber.RoomNumber = 10;
+            //kasutame creat-int, et välitida
+
+            var RoomnuberUpdate = await Svc<IRealEstateServices>().Update(UpdateRoomnumber);
+
+            Assert.Equal(10, RoomnuberUpdate.RoomNumber);
+            Assert.NotEqual(CreateRealEstate.RoomNumber, RoomnuberUpdate.RoomNumber);
 
 
+
+
+        }
+
+        //kontrollime, kus ModifierAt muutub peal uuendamist
+
+        [Fact]
+        public async Task Should_RealEstateModifierAtUpdate_WhenUpdateData()
+        {
+            
+
+            var create = await Svc<IRealEstateServices>().Create(MockRealEstateData());
+
+            var Update = await Svc<IRealEstateServices>().Update(MockRealEstateData2());
+
+            Assert.NotEqual(create.ModifiedAt, Update.ModifiedAt);
+
+        }
         private RealEstateDto MockRealEstateData()
         {
             return new RealEstateDto
