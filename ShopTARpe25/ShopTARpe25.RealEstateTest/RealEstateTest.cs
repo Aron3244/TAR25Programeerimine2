@@ -1,5 +1,6 @@
 ﻿
 
+using Microsoft.EntityFrameworkCore;
 using Microsoft.Identity.Client;
 using ShopTARpe25.Core.Domain;
 using ShopTARpe25.Core.Dto;
@@ -157,7 +158,7 @@ namespace ShopTARpe25.RealEstateTest
         {
             RealEstateDto dto = MockRealEstateData();
 
-            RealEstateDto NullDto = MockRealEstateData3();
+            RealEstateDto NullDto = MockRealEstateNull();
 
 
             var CreateRealeEstate = await Svc<IRealEstateServices>().Create(dto);
@@ -236,6 +237,60 @@ namespace ShopTARpe25.RealEstateTest
             Assert.NotEqual(create.ModifiedAt, Update.ModifiedAt);
 
         }
+
+        //[Fact]
+        //public async Task Should_RealEstate_WithTest()
+        //{
+        //     Arrange
+        //    RealEstateDto dto = MockRealEstateData();
+        //    RealEstateDto updateData = MockRealEstateData2();
+        //    RealEstateDto invalidDto = new()
+        //    {
+        //        Area = 50,
+        //        Address = null,
+        //        RoomNumber = 1,
+        //        BuildingType = null,
+        //    };
+
+        //     Act
+        //    var create = await Svc<IRealEstateServices>().Create(dto);
+
+        //    updateData.Id = create.Id;
+        //    var update = await Svc<IRealEstateServices>().Update(updateData);
+
+        //    await Svc<IRealEstateServices>().Delete((Guid)create.Id);
+        //    var deletedResult = await Svc<IRealEstateServices>().DetailAsync((Guid)create.Id);
+
+        //    dto.Address = null;
+        //    dto.BuildingType = null;
+
+        //     Assert
+        //    Assert.NotNull(create);
+        //    Assert.InRange(create.Area.Value, 1, 1000);
+        //    Assert.Equal(updateData.Area, update.Area);
+        //    Assert.NotEqual(create.ModifiedAt, update.ModifiedAt);
+        //    await Assert.ThrowsAsync<DbUpdateException>(async () =>
+        //        await Svc<IRealEstateServices>().Create(dto));
+        //    Assert.Null(deletedResult);
+        //}
+
+        //teha test, kus kogu ankeedis on väärtused null ka lisada andmebaasi
+        //NotNull
+
+        [Fact]
+        public async Task ShouldNot_AddEmptyRealEstate()
+        {
+
+            RealEstateDto dto = MockRealEstateNull();
+
+            var result = await Svc<IRealEstateServices>().Create(dto);
+
+            Assert.Null(result);
+
+
+        }
+
+
         private RealEstateDto MockRealEstateData()
         {
             return new RealEstateDto
@@ -264,7 +319,7 @@ namespace ShopTARpe25.RealEstateTest
             };
         }
 
-        private RealEstateDto MockRealEstateData3()
+        private RealEstateDto MockRealEstateNull()
         {
             return new RealEstateDto
             {
